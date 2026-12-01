@@ -1,5 +1,5 @@
 
-# Northstar Technologies
+# Villestar Technologies
 ## Enterprise Infrastructure Engineering Lab
 
 A hands-on enterprise infrastructure project demonstrating cloud infrastructure engineering, networking, security, identity management, and automation using Microsoft Azure and Terraform.
