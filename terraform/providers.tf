@@ -20,7 +20,7 @@ terraform {
     key                  = "villestar.terraform.tfstate"
 
     use_azuread_auth = true
-    use_cli           = true
+    use_cli          = true
   }
 }
 
