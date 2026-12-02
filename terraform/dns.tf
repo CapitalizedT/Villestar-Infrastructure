@@ -1,4 +1,3 @@
-
 # ==========================================
 # VILLESTAR - AZURE PRIVATE DNS
 # ==========================================
@@ -21,5 +20,5 @@ resource "azurerm_private_dns_zone_virtual_network_link" "villestar" {
   resource_group_name   = azurerm_resource_group.villestar.name
   private_dns_zone_name = azurerm_private_dns_zone.villestar.name
   virtual_network_id    = azurerm_virtual_network.villestar.id
-  registration_enabled = false
+  registration_enabled  = false
 }
