@@ -1,5 +1,11 @@
 # Phase 2: Identity and Access Management (IAM)
 
+**Project:** Villestar Infrastructure  
+**Cloud Provider:** Microsoft Azure  
+**Infrastructure as Code:** Terraform  
+**Identity Platform:** Microsoft Entra ID  
+**Status:** Completed
+
 ---
 
 ## 1. Overview
@@ -16,8 +22,8 @@ Two security groups were created in Microsoft Entra ID to organize administrativ
 
 | Security Group | Purpose | Azure RBAC Role |
 |---|---|---|
-| SG-Villestar-Network-Admins | Manage network infrastructure | Network Contributor |
-| SG-Villestar-Security-Auditors | Review and inspect Azure resources | Reader |
+| `SG-Villestar-Network-Admins` | Manage network infrastructure | Network Contributor |
+| `SG-Villestar-Security-Auditors` | Review and inspect Azure resources | Reader |
 
 ### Network Administrators
 
@@ -88,8 +94,10 @@ The container was assigned the `id-villestar-app` user-assigned managed identity
 ### Authentication
 
 The Azure CLI was used to authenticate without supplying a username or password:
+
 ```bash
 az login --identity --client-id <managed-identity-client-id>
+```
 
 ## 6. Terraform Implementation
 
@@ -111,10 +119,11 @@ The configuration was organized into separate files to keep resources modular an
 
 The following Terraform commands were used to validate and deploy the infrastructure.
 
-Initialize Terraform:
+**Initialize Terraform:**
 
 ```bash
 terraform init
+```
 
 ## 7. Security Considerations and Best Practices
 
