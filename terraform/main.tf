@@ -56,7 +56,7 @@ resource "azurerm_storage_container" "terraform_state" {
   }
 }
 
-# Allow your Azure account to read and update state blobs
+# Allows Azure account to read and update state blobs
 data "azurerm_client_config" "current" {}
 
 resource "azurerm_role_assignment" "terraform_state_access" {
