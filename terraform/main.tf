@@ -34,6 +34,18 @@ resource "azurerm_storage_account" "terraform_state" {
   default_to_oauth_authentication = true
   local_user_enabled              = false
 
+  blob_properties {
+    versioning_enabled = true
+
+    delete_retention_policy {
+      days = 7
+    }
+
+    container_delete_retention_policy {
+      days = 7
+    }
+  }
+
   tags = {
     Environment = var.environment
     ManagedBy   = "Terraform"
