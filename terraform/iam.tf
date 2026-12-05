@@ -37,3 +37,12 @@ resource "azurerm_role_assignment" "security_auditors" {
   principal_id         = azuread_group.security_auditors.object_id
   principal_type       = "Group"
 }
+
+# Retrieve the currently authenticated Entra ID identity
+data "azuread_client_config" "current" {}
+
+# Manage Security Auditors group membership
+resource "azuread_group_member" "security_auditors" {
+  group_object_id  = azuread_group.security_auditors.object_id
+  member_object_id = data.azuread_client_config.current.object_id
+}

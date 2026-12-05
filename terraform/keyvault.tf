@@ -13,7 +13,7 @@ resource "azurerm_key_vault" "main" {
   sku_name = "standard"
 
   rbac_authorization_enabled = true
-  purge_protection_enabled   = false
+  purge_protection_enabled   = true
   soft_delete_retention_days = 7
 
   tags = {
@@ -22,7 +22,6 @@ resource "azurerm_key_vault" "main" {
     managed_by  = "terraform"
   }
 }
-
 
 resource "azurerm_role_assignment" "app_keyvault_reader" {
   scope                = azurerm_key_vault.main.id
