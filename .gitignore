@@ -25,3 +25,7 @@ service-principal.json
 
 # VS Code
 .vscode/
+
+# Terraform plan files
+*.tfplan
+*.plan
