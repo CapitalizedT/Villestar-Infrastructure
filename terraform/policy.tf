@@ -7,9 +7,9 @@ resource "azurerm_resource_group_policy_assignment" "storage_https" {
 }
 
 resource "azurerm_resource_group_policy_assignment" "storage_public_access" {
-  name         = "villestar-storage-public-access"
-  display_name = "Audit storage account public network access"
-  description  = "Audits storage accounts that allow public network access."
+  name                 = "villestar-storage-public-access"
+  display_name         = "Audit storage account public network access"
+  description          = "Audits storage accounts that allow public network access."
 
   resource_group_id    = data.azurerm_resource_group.main.id
   policy_definition_id = "/providers/Microsoft.Authorization/policyDefinitions/b2982f36-99f2-4db5-8eff-283140c09693"
@@ -22,9 +22,9 @@ resource "azurerm_resource_group_policy_assignment" "storage_public_access" {
 }
 
 resource "azurerm_resource_group_policy_assignment" "keyvault_public_access" {
-  name         = "villestar-keyvault-public-access"
-  display_name = "Audit Key Vault public network access"
-  description  = "Audits Key Vault resources that allow public network access."
+  name                 = "villestar-keyvault-public-access"
+  display_name         = "Audit Key Vault public network access"
+  description          = "Audits Key Vault resources that allow public network access."
 
   resource_group_id    = data.azurerm_resource_group.main.id
   policy_definition_id = "/providers/Microsoft.Authorization/policyDefinitions/405c5871-3e91-4644-8a63-58e19d68ff5b"
