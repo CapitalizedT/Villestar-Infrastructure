@@ -1,4 +1,4 @@
-# Monitoring and Observability
+# Phase 3 Monitoring and Observability
 
 ## 1. Log Analytics Workspace
 
