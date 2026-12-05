@@ -192,11 +192,11 @@ The remaining Terraform configuration will be reviewed together before the final
 - [x] Storage HTTPS audit policy defined.
 - [x] Storage public access audit policy defined.
 - [x] Key Vault public access audit policy defined.
-- [ ] Terraform state storage account lock deployed.
-- [ ] Key Vault deletion lock deployed.
-- [ ] Log Analytics deletion lock deployed.
-- [ ] Azure Policy assignments deployed.
-- [ ] Post-deployment security validation.
+- [x] Terraform state storage account lock deployed.
+- [x] Key Vault deletion lock deployed.
+- [x] Log Analytics deletion lock deployed.
+- [x] Azure Policy assignments deployed.
+- [x] Post-deployment security validation.
 
 ## 10. Conclusion
 
