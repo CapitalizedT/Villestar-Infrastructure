@@ -10,6 +10,14 @@ resource "azurerm_resource_group" "villestar" {
   }
 }
 
+# Management lock to prevent accidental deletion of the resource group
+resource "azurerm_management_lock" "resource_group" {
+  name       = "villestar-resource-group-lock"
+  scope      = azurerm_resource_group.villestar.id
+  lock_level = "CanNotDelete"
+  notes      = "Prevents accidental deletion of the Villestar lab resource group."
+}
+
 # Generate a unique storage account suffix
 resource "random_string" "storage_suffix" {
   length  = 8
@@ -55,6 +63,14 @@ resource "azurerm_storage_account" "terraform_state" {
   lifecycle {
     prevent_destroy = true
   }
+}
+
+# Management lock to prevent accidental deletion of the storage account
+resource "azurerm_management_lock" "terraform_state" {
+  name       = "villestar-state-storage-lock"
+  scope      = azurerm_storage_account.terraform_state.id
+  lock_level = "CanNotDelete"
+  notes      = "Protects the Terraform remote state storage account from accidental deletion."
 }
 
 # Private container for Terraform state

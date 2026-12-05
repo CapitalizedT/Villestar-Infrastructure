@@ -12,6 +12,13 @@ resource "azurerm_log_analytics_workspace" "villestar" {
   }
 }
 
+resource "azurerm_management_lock" "log_analytics" {
+  name       = "villestar-log-analytics-lock"
+  scope      = azurerm_log_analytics_workspace.villestar.id
+  lock_level = "CanNotDelete"
+  notes      = "Prevents accidental deletion of the Villestar Log Analytics workspace."
+}
+
 # -----------------------------------------
 # KEY VAULT DIAGNOSTIC SETTINGS
 # -----------------------------------------

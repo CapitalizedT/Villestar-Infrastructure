@@ -48,3 +48,6 @@ Key Vault access: Key Vault Secrets User.
 - Validate effective user permissions.
 - Review Key Vault network restrictions.
 - Demonstrate managed identity authentication.
+- Restrict Key Vault public network access.
+- Evaluate Private Endpoint integration for production deployments.
+- Implement network access restrictions and validate administrative connectivity.

@@ -10,17 +10,24 @@ resource "azurerm_key_vault" "main" {
 
   tenant_id = data.azurerm_client_config.current.tenant_id
 
-  sku_name = "standard"
-
-  rbac_authorization_enabled = true
-  purge_protection_enabled   = true
-  soft_delete_retention_days = 7
+  sku_name                      = "standard"
+  public_network_access_enabled = true
+  rbac_authorization_enabled    = true
+  purge_protection_enabled      = true
+  soft_delete_retention_days    = 7
 
   tags = {
     project     = "Villestar Infrastructure"
     environment = "lab"
     managed_by  = "terraform"
   }
+}
+
+resource "azurerm_management_lock" "keyvault" {
+  name       = "villestar-keyvault-lock"
+  scope      = azurerm_key_vault.main.id
+  lock_level = "CanNotDelete"
+  notes      = "Prevents accidental deletion of the Villestar Key Vault."
 }
 
 resource "azurerm_role_assignment" "app_keyvault_reader" {

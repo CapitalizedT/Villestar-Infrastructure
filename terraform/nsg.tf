@@ -268,3 +268,22 @@ resource "azurerm_network_security_rule" "db_allow_management" {
   resource_group_name         = azurerm_resource_group.villestar.name
   network_security_group_name = azurerm_network_security_group.database.name
 }
+
+# ==========================================
+# MANAGEMENT TIER SECURITY
+# ==========================================
+
+resource "azurerm_network_security_rule" "mgmt_deny_other_vnet" {
+  name                       = "Deny-Other-VNet-Traffic"
+  priority                   = 200
+  direction                  = "Inbound"
+  access                     = "Deny"
+  protocol                   = "*"
+  source_port_range          = "*"
+  destination_port_range     = "*"
+  source_address_prefix      = "VirtualNetwork"
+  destination_address_prefix = "*"
+
+  resource_group_name         = azurerm_resource_group.villestar.name
+  network_security_group_name = azurerm_network_security_group.management.name
+}

@@ -1,5 +1,5 @@
 
-# Villestar Infrastructure — Network Validation
+# Phase 1: Network Validation
 
 ## 1. Virtual Network
 
