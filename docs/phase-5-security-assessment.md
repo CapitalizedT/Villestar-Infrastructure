@@ -196,9 +196,6 @@ The remaining Terraform configuration will be reviewed together before the final
 - [ ] Key Vault deletion lock deployed.
 - [ ] Log Analytics deletion lock deployed.
 - [ ] Azure Policy assignments deployed.
-- [ ] Final Terraform validation.
-- [ ] Final Terraform plan review.
-- [ ] Final Terraform apply.
 - [ ] Post-deployment security validation.
 
 ## 10. Conclusion
@@ -209,4 +206,3 @@ The implementation focuses on network segmentation, least-privilege identity per
 
 Terraform provides a consistent and repeatable method for defining these controls.
 
-The remaining work is to validate the complete configuration, deploy the pending changes, and verify their effective behavior in Azure.
