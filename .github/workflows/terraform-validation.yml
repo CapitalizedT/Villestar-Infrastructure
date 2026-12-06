@@ -1,0 +1,41 @@
+
+name: Terraform Validation
+
+# Determines when GitHub runs this workflow.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# Defines the jobs GitHub will execute.
+jobs:
+  terraform-validation:
+    name: Validate Terraform
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository contents.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Install Terraform.
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Initialize Terraform without connecting to Azure.
+      - name: Terraform Init
+        working-directory: terraform
+        run: terraform init -backend=false
+
+      # Check Terraform formatting.
+      - name: Terraform Format
+        working-directory: terraform
+        run: terraform fmt -check -recursive
+
+      # Validate Terraform configuration.
+      - name: Terraform Validate
+        working-directory: terraform
+        run: terraform validate
