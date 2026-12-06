@@ -1,43 +1,149 @@
+# Villestar Infrastructure
+## Enterprise Cloud Infrastructure Engineering Lab
 
-# Villestar Technologies
-## Enterprise Infrastructure Engineering Lab
+A hands-on Azure infrastructure engineering project built with Terraform, demonstrating enterprise-style cloud networking, identity and access management, security controls, monitoring, and automation.
 
-A hands-on enterprise infrastructure project demonstrating cloud infrastructure engineering, networking, security, identity management, and automation using Microsoft Azure and Terraform.
+The project focuses on designing, deploying, validating, and documenting cloud infrastructure using Infrastructure as Code (IaC).
 
 ## Project Objectives
 
-- Design enterprise network architecture.
-- Implement network segmentation.
-- Deploy infrastructure using Terraform.
-- Configure identity and access management.
-- Implement security controls.
-- Configure monitoring and logging.
-- Automate administrative tasks with PowerShell.
+- Design and deploy enterprise-style Azure network architecture.
+- Implement network segmentation using virtual networks, subnets, and Network Security Groups.
+- Provision cloud infrastructure using Terraform.
+- Configure identity and access management through Microsoft Entra ID.
+- Implement Azure security controls and resource protection.
+- Configure monitoring, diagnostics, and logging.
+- Automate infrastructure validation and administrative tasks using PowerShell and Azure CLI.
+- Implement continuous integration using GitHub Actions.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Microsoft Azure | Cloud infrastructure |
+| Microsoft Azure | Cloud infrastructure platform |
 | Terraform | Infrastructure as Code |
-| Azure CLI | Cloud administration |
-| PowerShell | Automation |
+| Azure CLI | Azure resource administration |
+| PowerShell | Infrastructure automation |
+| Microsoft Entra ID | Identity and access management |
 | Git | Version control |
-| GitHub | Source control and documentation |
+| GitHub | Source control and project documentation |
+| GitHub Actions | Continuous integration and Terraform validation |
 
-## Project Architecture
+## Infrastructure Components
 
-Architecture documentation will be maintained in `/architecture`.
+## Architecture Documentation
 
-## Deployment Phases
+The Azure infrastructure architecture, including networking, identity, security, and monitoring components, is documented here:
 
-1. Foundation and networking
-2. Identity and access management
-3. Security infrastructure
-4. Compute infrastructure
-5. Monitoring and logging
-6. Automation and documentation
+[View Azure Architecture](architecture/azure-architecture.md)
+
+### Networking
+- Azure Virtual Network
+- Segmented subnets
+- Network Security Groups
+- Route Tables
+- Private DNS Zone
+
+### Identity and Access Management
+- Microsoft Entra ID Security Groups
+- Azure Role-Based Access Control (RBAC)
+- User-Assigned Managed Identity
+- Key Vault Secrets User Role Assignment
+
+### Security
+- Azure Key Vault
+- Azure Policy Assignments
+- Resource Locks
+- Terraform Lifecycle Protection
+- Network Security Rules
+
+### Monitoring
+- Log Analytics Workspace
+- Diagnostic Settings
+- Azure Activity Log Alerts
+
+### Automation
+- PowerShell Infrastructure Validation
+- Azure CLI Resource Inventory
+- Azure Deployment Preflight Checks
+- GitHub Actions Terraform Validation
+
+## Project Phases
+
+| Phase | Focus | Status |
+|---|---|---|
+| 1 | Foundation and Network Infrastructure | Implemented |
+| 2 | Identity and Access Management | Implemented |
+| 3 | Monitoring and Diagnostics | Implemented |
+| 4 | Infrastructure Validation and Review | Implemented |
+| 5 | Security Hardening | Implemented |
+| 6 | Automation and Configuration Management | Implemented |
+
+## Automation and CI/CD
+
+The project includes:
+
+- PowerShell scripts for Terraform initialization, formatting, and validation.
+- Azure CLI integration for resource inventory.
+- Azure subscription and resource group verification.
+- Deployment preflight checks to reduce configuration mistakes.
+- GitHub Actions workflow for automated Terraform formatting and validation.
+
+The current GitHub Actions workflow performs continuous integration checks only. It does not authenticate to Azure, execute Terraform plans, or deploy infrastructure.
+
+## Repository Structure
+
+```text
+Villestar-Infrastructure/
+│
+├── .github/
+│   └── workflows/
+│       └── terraform-validation.yml
+│
+├── docs/
+│   ├── phase-1-network-validation.md
+│   ├── phase-2.1-iam-validation.md
+│   ├── phase-3-monitoring-validation.md
+│   ├── phase-5-security-assessment.md
+│   └── phase-6-automation.md
+│
+├── scripts/
+│   └── powershell/
+│       ├── Test-Terraform.ps1
+│       ├── Get-VillestarResources.ps1
+│       └── Test-AzureDeployment.ps1
+│
+└── terraform/
+    ├── main.tf
+    ├── providers.tf
+    ├── variables.tf
+    ├── networking.tf
+    ├── nsg.tf
+    ├── routes.tf
+    ├── dns.tf
+    ├── iam.tf
+    ├── managed-identity.tf
+    ├── keyvault.tf
+    ├── monitoring.tf
+    ├── policy.tf
+    └── outputs.tf
+```
 
 ## Project Status
 
-In development.
+The six foundational project phases have been implemented and documented.
+
+The lab currently focuses on cloud infrastructure, security, monitoring, and automation. Application workloads and compute deployment remain future enhancements.
+
+## Future Enhancements
+
+- Deploy sample Azure workloads.
+- Demonstrate managed identity authentication with an actual workload.
+- Develop automated Terraform planning through GitHub Actions.
+- Implement secure Azure authentication using GitHub Actions OIDC.
+- Create infrastructure architecture diagrams.
+- Expand operational monitoring and validation.
+
+## Project Goals
+
+Villestar Infrastructure serves as a practical demonstration of cloud infrastructure engineering skills, emphasizing Infrastructure as Code, Azure administration, security, automation, and operational practices.
