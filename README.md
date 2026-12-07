@@ -110,20 +110,20 @@ The current GitHub Actions workflow performs continuous integration checks only.
 Villestar-Infrastructure/
 ├── .github
 │   └── workflows
-│       └── terraform-validation.yml
+│       ├── terraform-validation.yml
+│       └── update-repository-structure.yml
 ├── architecture
 │   └── azure-architecture.md
 ├── docs
 │   ├── phase-1-network-validation.md
-│   ├── phase-2.1-iam-validation.md
 │   ├── phase-2-iam.md
+│   ├── phase-2.1-iam-validation.md
 │   ├── phase-3-monitoring-validation.md
 │   ├── phase-4-backup-recovery.md
 │   ├── phase-5-security-assessment.md
 │   └── phase-6-automation.md
 ├── scripts
 │   └── powershell
-│       ├── auto-test
 │       ├── Get-VillestarResources.ps1
 │       ├── Test-AzureDeployment.ps1
 │       ├── Test-Terraform.ps1
