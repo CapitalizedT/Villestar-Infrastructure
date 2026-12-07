@@ -165,32 +165,7 @@ Villestar-Infrastructure/
 
 ## Project Screenshots
 
-### Azure Architecture
-![Azure Architecture](snapshots/azure/azure-architecture.png)
-
-![Network Architecture](snapshots/azure/network-architecture.png)
-
-![IAM Architecture](snapshots/azure/iam-architecture.png)
-
-### Monitoring and Diagnostics
-![Log Analytics](snapshots/monitoring/log-analytics.png)
-
-![Azure Monitor Alerts](snapshots/monitoring/alert-rules.png)
-
-![Diagnostic Settings](snapshots/monitoring/diagnostic-settings-overview.png)
-
-### Automation
-![Terraform Validation](snapshots/automation/terraform-validation.png)
-
-![PowerShell Automation](snapshots/automation/powershell-scripts.png)
-
-![Deployment Safeguards](snapshots/automation/deployment-safeguards.png)
-
-### CI/CD
-![GitHub Actions Workflow](snapshots/ci-cd/github-actions-workflow.png)
-
-![GitHub Actions Success](snapshots/ci-cd/github-actions-success.png)
-
+[View Project Screenshots](snapshots/)
 ## Project Status
 
 The six foundational project phases have been implemented and documented.
