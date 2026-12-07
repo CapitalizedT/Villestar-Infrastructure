@@ -5,6 +5,19 @@ A hands-on Azure infrastructure engineering project built with Terraform, demons
 
 The project focuses on designing, deploying, validating, and documenting cloud infrastructure using Infrastructure as Code (IaC).
 
+## Table of Contents
+
+- [Project Objectives](#project-objectives)
+- [Technology Stack](#technology-stack)
+- [Infrastructure Components](#infrastructure-components)
+- [Project Phases](#project-phases)
+- [Automation and CI/CD](#automation-and-cicd)
+- [Repository Structure](#repository-structure)
+- [Project Status](#project-status)
+- [Future Enhancements](#future-enhancements)
+- [Project Screenshots](#project-screenshots)
+- [Project Goals](#project-goals)
+
 ## Project Objectives
 
 - Design and deploy enterprise-style Azure network architecture.
@@ -91,43 +104,92 @@ The project includes:
 
 The current GitHub Actions workflow performs continuous integration checks only. It does not authenticate to Azure, execute Terraform plans, or deploy infrastructure.
 
-## Repository Structure
+# Repository Structure
 
 ```text
 Villestar-Infrastructure/
-│
-├── .github/
-│   └── workflows/
+├── .github
+│   └── workflows
 │       └── terraform-validation.yml
-│
-├── docs/
+├── architecture
+│   └── azure-architecture.md
+├── docs
 │   ├── phase-1-network-validation.md
 │   ├── phase-2.1-iam-validation.md
+│   ├── phase-2-iam.md
 │   ├── phase-3-monitoring-validation.md
+│   ├── phase-4-backup-recovery.md
 │   ├── phase-5-security-assessment.md
 │   └── phase-6-automation.md
-│
-├── scripts/
-│   └── powershell/
-│       ├── Test-Terraform.ps1
+├── scripts
+│   └── powershell
+│       ├── auto-test
 │       ├── Get-VillestarResources.ps1
-│       └── Test-AzureDeployment.ps1
-│
-└── terraform/
-    ├── main.tf
-    ├── providers.tf
-    ├── variables.tf
-    ├── networking.tf
-    ├── nsg.tf
-    ├── routes.tf
-    ├── dns.tf
-    ├── iam.tf
-    ├── managed-identity.tf
-    ├── keyvault.tf
-    ├── monitoring.tf
-    ├── policy.tf
-    └── outputs.tf
+│       ├── Test-AzureDeployment.ps1
+│       ├── Test-Terraform.ps1
+│       └── Update-RepositoryStructure.ps1
+├── snapshots
+│   ├── automation
+│   │   ├── deployment-safeguards.png
+│   │   ├── powershell-scripts.png
+│   │   └── terraform-validation.png
+│   ├── azure
+│   │   ├── azure-architecture.png
+│   │   ├── iam-architecture.png
+│   │   └── network-architecture.png
+│   ├── ci-cd
+│   │   ├── github-actions-success.png
+│   │   └── github-actions-workflow.png
+│   └── monitoring
+│       ├── alert-rules.png
+│       ├── diagnostic-settings.png
+│       └── log-anlaytics.png
+├── terraform
+│   ├── .terraform.lock.hcl
+│   ├── dns.tf
+│   ├── iam.tf
+│   ├── keyvault.tf
+│   ├── main.tf
+│   ├── managed-identity.tf
+│   ├── monitoring.tf
+│   ├── networking.tf
+│   ├── nsg.tf
+│   ├── outputs.tf
+│   ├── policy.tf
+│   ├── providers.tf
+│   ├── routes.tf
+│   └── variables.tf
+├── .gitignore
+└── README.md
 ```
+
+## Project Screenshots
+
+### Azure Architecture
+![Azure Architecture](snapshots/azure/azure-architecture.png)
+
+![Network Architecture](snapshots/azure/network-architecture.png)
+
+![IAM Architecture](snapshots/azure/iam-architecture.png)
+
+### Monitoring and Diagnostics
+![Log Analytics](snapshots/monitoring/log-analytics.png)
+
+![Azure Monitor Alerts](snapshots/monitoring/alert-rules.png)
+
+![Diagnostic Settings](snapshots/monitoring/diagnostic-settings-overview.png)
+
+### Automation
+![Terraform Validation](snapshots/automation/terraform-validation.png)
+
+![PowerShell Automation](snapshots/automation/powershell-scripts.png)
+
+![Deployment Safeguards](snapshots/automation/deployment-safeguards.png)
+
+### CI/CD
+![GitHub Actions Workflow](snapshots/ci-cd/github-actions-workflow.png)
+
+![GitHub Actions Success](snapshots/ci-cd/github-actions-success.png)
 
 ## Project Status
 

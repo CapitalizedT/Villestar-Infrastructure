@@ -1,0 +1,36 @@
+name: Update Repository Structure
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - README.md
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-repository-structure:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update repository structure
+        shell: pwsh
+        run: ./scripts/powershell/Update-RepositoryStructure.ps1
+
+      - name: Commit README changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update repository structure"
+            git push
+          fi
