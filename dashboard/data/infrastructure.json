@@ -1,0 +1,48 @@
+
+{
+  "environment": "Villestar Infrastructure demonstration",
+  "dataType": "synthetic-sample",
+  "summary": {
+    "totalResources": 12,
+    "resourceGroups": 1,
+    "networkComponents": 5
+  },
+  "resources": [
+    {
+      "name": "vnet-villestar-prod",
+      "type": "Virtual network",
+      "area": "Networking",
+      "status": "Sample"
+    },
+    {
+      "name": "nsg-management",
+      "type": "Network security group",
+      "area": "Security",
+      "status": "Sample"
+    },
+    {
+      "name": "nsg-workload",
+      "type": "Network security group",
+      "area": "Security",
+      "status": "Sample"
+    },
+    {
+      "name": "kv-villestar-prod",
+      "type": "Key Vault",
+      "area": "Security",
+      "status": "Sample"
+    },
+    {
+      "name": "law-villestar-prod",
+      "type": "Log Analytics",
+      "area": "Monitoring",
+      "status": "Sample"
+    },
+    {
+      "name": "stterraformstate",
+      "type": "Storage account",
+      "area": "State storage",
+      "status": "Sample"
+    }
+  ]
+}
