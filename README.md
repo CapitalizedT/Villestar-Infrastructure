@@ -114,6 +114,24 @@ Villestar-Infrastructure/
 │       └── update-repository-structure.yml
 ├── architecture
 │   └── azure-architecture.md
+├── dashboard
+│   ├── assets
+│   │   └── logo.svg
+│   ├── data
+│   │   └── infrastructure.json
+│   ├── favicon.svg
+│   ├── index.html
+│   ├── README.md
+│   ├── script.js
+│   └── style.css
+├── documents
+│   ├── phase-1-network-validation.md
+│   ├── phase-2-iam.md
+│   ├── phase-2.1-iam-validation.md
+│   ├── phase-3-monitoring-validation.md
+│   ├── phase-4-backup-recovery.md
+│   ├── phase-5-security-assessment.md
+│   └── phase-6-automation.md
 ├── scripts
 │   └── powershell
 │       ├── Get-VillestarResources.ps1
@@ -151,14 +169,6 @@ Villestar-Infrastructure/
 │   ├── providers.tf
 │   ├── routes.tf
 │   └── variables.tf
-├── validations
-│   ├── phase-1-network-validation.md
-│   ├── phase-2-iam.md
-│   ├── phase-2.1-iam-validation.md
-│   ├── phase-3-monitoring-validation.md
-│   ├── phase-4-backup-recovery.md
-│   ├── phase-5-security-assessment.md
-│   └── phase-6-automation.md
 ├── .gitignore
 └── README.md
 ```
