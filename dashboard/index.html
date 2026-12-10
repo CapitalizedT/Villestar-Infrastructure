@@ -4,243 +4,290 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Villestar Azure infrastructure dashboard">
   <title>Villestar | Cloud Infrastructure</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div class="app-shell">
+
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="Villestar home">
-        <img src="assets/logo.svg" alt="" class="brand-mark">
-        <span>VILLE<span class="blue">STAR</span><small>INFRASTRUCTURE</small></span>
-      </a>
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Villestar logo">
+        <span>VILLE<span class="blue">STAR</span>
+          <small>INFRASTRUCTURE</small>
+        </span>
+      </div>
 
-      <div class="workspace-label">WORKSPACE</div>
-
-      <nav class="nav">
-        <a class="nav-link active" href="#overview">▦ &nbsp; Overview</a>
-        <a class="nav-link" href="#resources">▤ &nbsp; Resources</a>
-        <a class="nav-link" href="#network">⌘ &nbsp; Networking</a>
-        <a class="nav-link" href="#security">⬡ &nbsp; Security</a>
-        <a class="nav-link" href="#monitoring">⌁ &nbsp; Monitoring</a>
+      <nav class="sidebar-nav">
+        <p class="nav-label">PLATFORM</p>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#resources">Resources</a>
+        <a href="#network">Networking</a>
+        <a href="#security">Security</a>
+        <a href="#monitoring">Monitoring</a>
       </nav>
 
-      <div class="sidebar-bottom">
-        <div class="environment-card">
-          <span class="status-dot"></span>
-          <div>
-            <strong>Demo environment</strong>
-            <small>Sample data · Not live</small>
-          </div>
-        </div>
-        <div class="sidebar-footer">
-          VILLSTAR INFRASTRUCTURE<br>
-          <span>Portfolio project</span>
-        </div>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        Azure infrastructure
       </div>
     </aside>
 
-    <main class="main-content" id="overview">
+    <main class="main-content">
+
       <header class="topbar">
-        <div class="breadcrumb">
-          Workspace <span>/</span> <strong>Overview</strong>
+        <div>
+          <p class="eyebrow">CLOUD MANAGEMENT</p>
+          <h1>Infrastructure Overview</h1>
         </div>
-        <div class="topbar-right">
-          <span class="environment-pill">● DEMO DATA</span>
-          <div class="avatar">CT</div>
-        </div>
+
+        <button id="refreshButton" class="refresh-button">
+          Refresh Data
+        </button>
       </header>
 
-      <section class="page-heading">
-        <div>
-          <p class="eyebrow">AZURE ENVIRONMENT</p>
-          <h1>Infrastructure overview</h1>
-          <p class="subheading">A centralized view of your Villestar cloud environment.</p>
-        </div>
-        <button class="refresh-button" id="refreshButton" type="button">
-          ↻ Refresh sample data
-        </button>
-      </section>
-
-      <section class="context-strip">
-        <div>
-          <span class="context-label">SUBSCRIPTION</span>
-          <strong>Demo subscription</strong>
-        </div>
-        <div>
-          <span class="context-label">RESOURCE GROUP</span>
-          <strong>rg-villestar-lab</strong>
-        </div>
-        <div>
-          <span class="context-label">REGION</span>
-          <strong>East US 2</strong>
-        </div>
-        <div>
-          <span class="context-label">DATA SOURCE</span>
-          <strong><span class="source-dot"></span> Local sample file</strong>
-        </div>
+      <section class="context-strip" id="overview">
+        <span>Azure subscription</span>
+        <span>Villestar Infrastructure</span>
+        <span>Live Azure data</span>
       </section>
 
       <section class="metrics-grid">
+
         <article class="metric-card">
-          <div class="metric-top">
-            <span>Total resources</span>
-            <span class="metric-icon blue">▦</span>
-          </div>
-          <div class="metric-value" id="resourceCount">12</div>
-          <div class="metric-note">Across the demo environment</div>
+          <p>Total Resources</p>
+          <h2 id="resourceCount">--</h2>
+          <span>Azure resources</span>
         </article>
 
         <article class="metric-card">
-          <div class="metric-top">
-            <span>Resource groups</span>
-            <span class="metric-icon purple">▣</span>
-          </div>
-          <div class="metric-value">1</div>
-          <div class="metric-note">Organized deployment scope</div>
+          <p>Resource Groups</p>
+          <h2 id="resourceGroupCount">--</h2>
+          <span>Subscription inventory</span>
         </article>
 
         <article class="metric-card">
-          <div class="metric-top">
-            <span>Network components</span>
-            <span class="metric-icon cyan">⌘</span>
-          </div>
-          <div class="metric-value">5</div>
-          <div class="metric-note">Virtual network and controls</div>
+          <p>Network Components</p>
+          <h2 id="networkComponentCount">--</h2>
+          <span>Azure networking resources</span>
         </article>
 
         <article class="metric-card">
-          <div class="metric-top">
-            <span>Environment status</span>
-            <span class="metric-icon green">✓</span>
-          </div>
-          <div class="metric-value status-value">Configured</div>
-          <div class="metric-note">Illustrative status, not live health</div>
+          <p>API Connection</p>
+          <h2 id="apiStatus">Connecting</h2>
+          <span>Azure Functions</span>
         </article>
+
       </section>
 
-      <section class="content-grid">
-        <article class="panel resources-panel" id="resources">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">INVENTORY</p>
-              <h2>Core resources</h2>
-            </div>
-            <span class="panel-tag">SAMPLE INVENTORY</span>
+      <section class="panel" id="resources">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">AZURE INVENTORY</p>
+            <h2>Resource inventory</h2>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>RESOURCE</th>
+                <th>TYPE</th>
+                <th>RESOURCE GROUP</th>
+                <th>LOCATION</th>
+                <th>CATEGORY</th>
+              </tr>
+            </thead>
+            <tbody id="resourceTable">
+              <tr>
+                <td colspan="5">Loading Azure resources...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="network">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">NETWORK ARCHITECTURE</p>
+            <h2>Virtual network overview</h2>
+          </div>
+        </div>
+
+        <div id="networkResources">
+          <p>Loading networking information...</p>
+        </div>
+      </section>
+
+      <section class="panel" id="security">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PROTECTION</p>
+            <h2>Network security groups</h2>
           </div>
 
-          <div class="table-wrap">
+          <div class="metric-inline">
+            <span id="nsgCount">--</span>
+            <small>NSGs</small>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>NSG</th>
+                <th>RULE</th>
+                <th>PRIORITY</th>
+                <th>DIRECTION</th>
+                <th>ACCESS</th>
+                <th>PROTOCOL</th>
+                <th>SOURCE</th>
+                <th>DESTINATION</th>
+                <th>PORT</th>
+              </tr>
+            </thead>
+            <tbody id="nsgRulesTable">
+              <tr>
+                <td colspan="9">Loading security rules...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="monitoring">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">OBSERVABILITY</p>
+            <h2>Monitoring overview</h2>
+          </div>
+          <span id="monitoringStatus" class="configured">Connecting</span>
+        </div>
+
+        <div class="metrics-grid monitoring-metrics">
+          <article class="metric-card">
+            <p>Log Analytics Workspaces</p>
+            <h2 id="workspaceCount">--</h2>
+            <span>Configured workspaces</span>
+          </article>
+
+          <article class="metric-card">
+            <p>Metric Alerts</p>
+            <h2 id="metricAlertCount">--</h2>
+            <span>Configured metric alerts</span>
+          </article>
+
+          <article class="metric-card">
+            <p>Activity Log Alerts</p>
+            <h2 id="activityAlertCount">--</h2>
+            <span>Configured activity alerts</span>
+          </article>
+
+          <article class="metric-card">
+            <p>Action Groups</p>
+            <h2 id="actionGroupCount">--</h2>
+            <span>Configured notification groups</span>
+          </article>
+        </div>
+
+        <div class="monitoring-section">
+          <h3>Log Analytics workspaces</h3>
+          <div class="table-container">
             <table>
               <thead>
                 <tr>
-                  <th>RESOURCE</th>
+                  <th>WORKSPACE</th>
+                  <th>RESOURCE GROUP</th>
+                  <th>LOCATION</th>
                   <th>TYPE</th>
-                  <th>AREA</th>
-                  <th>STATUS</th>
                 </tr>
               </thead>
-              <tbody id="resourceTable"></tbody>
+              <tbody id="workspaceTable">
+                <tr>
+                  <td colspan="4">Loading workspaces...</td>
+                </tr>
+              </tbody>
             </table>
           </div>
-        </article>
+        </div>
 
-        <article class="panel architecture-panel" id="network">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">DESIGN</p>
-              <h2>Architecture snapshot</h2>
-            </div>
-            <span class="panel-tag">CONCEPTUAL</span>
+        <div class="monitoring-section">
+          <h3>Metric alerts</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ALERT</th>
+                  <th>DESCRIPTION</th>
+                  <th>SEVERITY</th>
+                  <th>STATUS</th>
+                  <th>ACTION GROUPS</th>
+                </tr>
+              </thead>
+              <tbody id="metricAlertsTable">
+                <tr>
+                  <td colspan="5">Loading metric alerts...</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+        </div>
 
-          <div class="architecture">
-            <div class="arch-node">
-              <span class="arch-symbol">☁</span>
-              <div>
-                <strong>Azure</strong>
-                <small>East US 2</small>
-              </div>
-            </div>
-            <div class="arch-connector"></div>
-            <div class="arch-node">
-              <span class="arch-symbol network-symbol">⌘</span>
-              <div>
-                <strong>Virtual network</strong>
-                <small>VNet and subnets</small>
-              </div>
-            </div>
-            <div class="arch-branches"></div>
-            <div class="arch-children">
-              <div class="arch-child">Workload subnet</div>
-              <div class="arch-child">Management subnet</div>
-            </div>
-            <div class="arch-caption">
-              Conceptual view — align this diagram with the deployed Terraform configuration.
-            </div>
+        <div class="monitoring-section">
+          <h3>Activity Log alerts</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ALERT</th>
+                  <th>DESCRIPTION</th>
+                  <th>STATUS</th>
+                  <th>CONDITIONS</th>
+                  <th>ACTION GROUPS</th>
+                </tr>
+              </thead>
+              <tbody id="activityAlertsTable">
+                <tr>
+                  <td colspan="5">Loading Activity Log alerts...</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </article>
+        </div>
+
+        <div class="monitoring-section">
+          <h3>Action groups</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>NAME</th>
+                  <th>RESOURCE GROUP</th>
+                  <th>SHORT NAME</th>
+                  <th>STATUS</th>
+                  <th>RECEIVERS</th>
+                </tr>
+              </thead>
+              <tbody id="actionGroupsTable">
+                <tr>
+                  <td colspan="5">Loading action groups...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <section class="bottom-grid">
-        <article class="panel" id="security">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">PROTECTION</p>
-              <h2>Security components</h2>
-            </div>
-          </div>
-
-          <div class="security-list">
-            <div>
-              <span class="security-icon">⬡</span>
-              <span><strong>Key Vault</strong><small>Secrets management</small></span>
-              <b class="configured">Configured</b>
-            </div>
-            <div>
-              <span class="security-icon">▤</span>
-              <span><strong>Network security groups</strong><small>Network traffic controls</small></span>
-              <b class="configured">Configured</b>
-            </div>
-            <div>
-              <span class="security-icon">♙</span>
-              <span><strong>Role assignments</strong><small>Access control</small></span>
-              <b class="review">Review</b>
-            </div>
-          </div>
-        </article>
-
-        <article class="panel" id="monitoring">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">OBSERVABILITY</p>
-              <h2>Monitoring</h2>
-            </div>
-          </div>
-
-          <div class="monitoring-summary">
-            <div class="monitoring-icon">⌁</div>
-            <div>
-              <strong>Log Analytics workspace</strong>
-              <small>law-villestar-prod</small>
-            </div>
-          </div>
-
-          <p class="panel-description">
-            Monitoring configuration and alert information will appear here
-            after a secure data source is connected.
-          </p>
-          <div class="monitoring-footer">
-            <span class="source-dot"></span> Sample configuration only
-          </div>
-        </article>
-      </section>
-
-      <footer class="page-footer">
-        <span>© 2026 Villestar Infrastructure</span>
-        <span>Built with HTML, CSS &amp; JavaScript</span>
+      <footer class="dashboard-footer">
+        Villestar Infrastructure Dashboard
+        <span>Live Azure configuration data</span>
       </footer>
+
     </main>
   </div>
 

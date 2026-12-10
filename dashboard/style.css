@@ -747,3 +747,70 @@ td:first-child {
     flex-direction: column;
   }
 }
+
+
+.monitoring-section {
+  margin-top: 28px;
+}
+
+.monitoring-section h3 {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.monitoring-metrics {
+  margin-top: 20px;
+}
+
+.metric-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-inline span {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.metric-inline small {
+  color: #777;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+  white-space: nowrap;
+}
+
+.network-summary {
+  margin-bottom: 20px;
+}
+
+.network-summary h3 {
+  margin-bottom: 8px;
+}
+
+.network-summary p {
+  margin: 6px 0;
+}
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 30px;
+  padding: 20px 0;
+  color: #777;
+  font-size: 12px;
+}
