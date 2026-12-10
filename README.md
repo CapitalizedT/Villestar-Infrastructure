@@ -115,6 +115,14 @@ Villestar-Infrastructure/
 ├── architecture
 │   └── azure-architecture.md
 ├── dashboard
+│   ├── api
+│   │   ├── .azurite
+│   │   │   └── debug.log
+│   │   ├── .funcignore
+│   │   ├── .gitignore
+│   │   ├── function_app.py
+│   │   ├── host.json
+│   │   └── requirements.txt
 │   ├── assets
 │   │   └── logo.svg
 │   ├── data
