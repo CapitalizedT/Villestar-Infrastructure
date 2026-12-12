@@ -9,12 +9,12 @@ The project focuses on designing, deploying, validating, and documenting cloud i
 
 - [Project Objectives](#project-objectives)
 - [Technology Stack](#technology-stack)
+- [Website](#website)
 - [Infrastructure Components](#infrastructure-components)
 - [Project Phases](#project-phases)
 - [Automation and CI/CD](#automation-and-cicd)
 - [Repository Structure](#repository-structure)
 - [Project Status](#project-status)
-- [Future Enhancements](#future-enhancements)
 - [Project Screenshots](#project-screenshots)
 - [Project Goals](#project-goals)
 
@@ -41,6 +41,8 @@ The project focuses on designing, deploying, validating, and documenting cloud i
 | Git | Version control |
 | GitHub | Source control and project documentation |
 | GitHub Actions | Continuous integration and Terraform validation |
+
+## Website
 
 ## Infrastructure Components
 
