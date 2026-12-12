@@ -113,6 +113,7 @@ Villestar-Infrastructure/
 ├── .github
 │   └── workflows
 │       ├── azure-static-web-apps-proud-ground-0e0c87d0f.yml
+│       ├── deploy-dashboard.yml
 │       ├── terraform-validation.yml
 │       └── update-repository-structure.yml
 ├── architecture
@@ -161,10 +162,11 @@ Villestar-Infrastructure/
 │   ├── ci-cd
 │   │   ├── github-actions-success.png
 │   │   └── github-actions-workflow.png
-│   └── monitoring
-│       ├── alert-rules.png
-│       ├── diagnostic-settings.png
-│       └── log-anlaytics.png
+│   ├── monitoring
+│   │   ├── alert-rules.png
+│   │   ├── diagnostic-settings.png
+│   │   └── log-anlaytics.png
+│   └── web-dashboard
 ├── terraform
 │   ├── .terraform.lock.hcl
 │   ├── dns.tf
