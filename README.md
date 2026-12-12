@@ -259,40 +259,37 @@ This limits the backend's Azure resource visibility to the resource group it nee
 - The Static Web Apps deployment is managed through GitHub Actions.
 - Infrastructure source code and application deployment are handled separately.
 
-## Repository Structure
+# Repository Structure
 
 ```text
 Villestar-Infrastructure/
 ├── .github
 │   └── workflows
 │       ├── azure-static-web-apps-proud-ground-0e0c87d0f.yml
+│       ├── deploy-dashboard.yml
 │       ├── terraform-validation.yml
 │       └── update-repository-structure.yml
-│
-├── architecture/
+├── architecture
 │   └── azure-architecture.md
-│
-├── dashboard/
-│   ├── api/
+├── dashboard
+│   ├── api
+│   │   ├── .azurite
+│   │   │   └── debug.log
 │   │   ├── .funcignore
 │   │   ├── .gitignore
 │   │   ├── function_app.py
 │   │   ├── host.json
 │   │   └── requirements.txt
-│   │
-│   ├── assets/
+│   ├── assets
 │   │   └── logo.svg
-│   │
-│   ├── data/
+│   ├── data
 │   │   └── infrastructure.json
-│   │
 │   ├── favicon.svg
 │   ├── index.html
 │   ├── README.md
 │   ├── script.js
 │   └── style.css
-│
-├── documents/
+├── documents
 │   ├── phase-1-network-validation.md
 │   ├── phase-2-iam.md
 │   ├── phase-2.1-iam-validation.md
@@ -301,9 +298,8 @@ Villestar-Infrastructure/
 │   ├── phase-5-security-assessment.md
 │   ├── phase-6-automation.md
 │   └── phase-7-dashboard.md
-│
-├── scripts/
-│   └── powershell/
+├── scripts
+│   └── powershell
 │       ├── Get-VillestarResources.ps1
 │       ├── Test-AzureDeployment.ps1
 │       ├── Test-Terraform.ps1
@@ -320,10 +316,13 @@ Villestar-Infrastructure/
 │   ├── ci-cd
 │   │   ├── github-actions-success.png
 │   │   └── github-actions-workflow.png
-│   └── monitoring
-│       ├── alert-rules.png
-│       ├── diagnostic-settings.png
-│       └── log-anlaytics.png
+│   ├── live-dashboard
+│   │   └── web-app.png
+│   ├── monitoring
+│   │   ├── alert-rules.png
+│   │   ├── diagnostic-settings.png
+│   │   └── log-anlaytics.png
+│   └── web-dashboard
 ├── terraform
 │   ├── .terraform.lock.hcl
 │   ├── dns.tf
@@ -339,7 +338,6 @@ Villestar-Infrastructure/
 │   ├── providers.tf
 │   ├── routes.tf
 │   └── variables.tf
-│
 ├── .gitignore
 └── README.md
 ```
