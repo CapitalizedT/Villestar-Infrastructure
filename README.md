@@ -110,6 +110,7 @@ The current GitHub Actions workflow performs continuous integration checks only.
 Villestar-Infrastructure/
 ├── .github
 │   └── workflows
+│       ├── azure-static-web-apps-proud-ground-0e0c87d0f.yml
 │       ├── terraform-validation.yml
 │       └── update-repository-structure.yml
 ├── architecture
