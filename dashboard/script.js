@@ -1,5 +1,8 @@
 
-const API_URL = "http://localhost:7071/api/resources";
+// Public Azure Function endpoint.
+// This endpoint returns sanitized infrastructure counts only.
+const API_URL =
+  "https://villestar-api-bhebfzcuhbh9cwc6.eastus2-01.azurewebsites.net/api/public-summary";
 
 // Find the dashboard elements that JavaScript needs to update.
 const resourceTable = document.getElementById("resourceTable");
@@ -9,16 +12,18 @@ const resourceGroupCount = document.getElementById("resourceGroupCount");
 const networkComponentCount = document.getElementById("networkComponentCount");
 const apiStatus = document.getElementById("apiStatus");
 
-// Load live infrastructure data from Azure.
+// Load sanitized live infrastructure data from Azure.
 async function loadInfrastructureData() {
   try {
-    resourceTable.innerHTML = `
-      <tr><td colspan="5">Loading Azure resources...</td></tr>
-    `;
+    resourceTable.innerHTML =
+      '<tr><td colspan="5">Loading Azure summary...</td></tr>';
 
     apiStatus.textContent = "Connecting";
 
-    const response = await fetch(API_URL);
+    // Request the public summary without a Function key.
+    const response = await fetch(API_URL, {
+      cache: "no-store"
+    });
 
     if (!response.ok) {
       throw new Error(`API request failed: ${response.status}`);
@@ -26,24 +31,26 @@ async function loadInfrastructureData() {
 
     const data = await response.json();
 
-    // Update the dashboard summary cards.
+    // Confirm that the API returned the expected public response.
+    if (data.dataType !== "live-azure-public") {
+      throw new Error("Unexpected API response format.");
+    }
+
+    // Update the main dashboard summary cards.
     resourceCount.textContent = data.summary.totalResources;
     resourceGroupCount.textContent = data.summary.resourceGroups;
 
-    // Count resources belonging to Azure Networking.
-    const networkCount = data.resources.filter((resource) =>
-      resource.type.startsWith("Microsoft.Network")
-    ).length;
+    // Update the networking resource count.
+    const categories = data.summary.resourceCategories || {};
+    networkComponentCount.textContent = categories.networking ?? 0;
 
-    networkComponentCount.textContent = networkCount;
-
-    // Display the API connection status.
+    // Update the API connection status.
     apiStatus.textContent = "Connected";
 
-    // Render the live Azure information.
-    renderResources(data.resources);
+    // Render aggregate resource, networking, and monitoring information.
+    renderResources(categories);
     updateNetworkingOverview(data.networking);
-    renderNsgRules(data.networking);
+    renderNsgSummary(data.networking);
     renderMonitoring(data.monitoring);
 
   } catch (error) {
@@ -51,131 +58,85 @@ async function loadInfrastructureData() {
 
     apiStatus.textContent = "Offline";
 
-    resourceTable.innerHTML = `
-      <tr>
-        <td colspan="5">
-          Unable to retrieve live Azure data.
-          Check that Azure Functions is running.
-        </td>
-      </tr>
-    `;
+    resourceTable.innerHTML =
+      '<tr><td colspan="5">Unable to retrieve public Azure data. Check the Function App and CORS configuration.</td></tr>';
+
+    document.getElementById("networkResources").innerHTML =
+      "<p>Networking information unavailable.</p>";
+
+    document.getElementById("nsgCount").textContent = "--";
+
+    document.getElementById("nsgRulesTable").innerHTML =
+      '<tr><td colspan="9">Security summary unavailable.</td></tr>';
 
     showMonitoringError();
   }
 }
 
-// Display Azure resources in the dashboard table.
-function renderResources(resources) {
-  resourceTable.innerHTML = "";
+// Display resource categories and counts instead of individual resources.
+function renderResources(categories) {
+  const categoryLabels = {
+    networking: "Networking",
+    security: "Security",
+    monitoring: "Monitoring",
+    storage: "Storage",
+    other: "Other"
+  };
 
-  resources.forEach((resource) => {
-    const row = document.createElement("tr");
-    const area = getResourceArea(resource.type);
+  const rows = Object.entries(categoryLabels).map(([key, label]) => {
+    const count = categories[key] ?? 0;
 
-    row.innerHTML = `
-      <td>${escapeHTML(resource.name)}</td>
-      <td>${escapeHTML(resource.type)}</td>
-      <td>${escapeHTML(resource.resourceGroup || "Unknown")}</td>
-      <td>${escapeHTML(resource.location || "Global")}</td>
-      <td>${escapeHTML(area)}</td>
+    return `
+      <tr>
+        <td>${escapeHTML(label)}</td>
+        <td>Aggregate count</td>
+        <td>Resource group scope</td>
+        <td>Not disclosed</td>
+        <td>${escapeHTML(count)}</td>
+      </tr>
     `;
-
-    resourceTable.appendChild(row);
   });
+
+  resourceTable.innerHTML = rows.join("");
 }
 
-// Categorize resources based on their Azure resource type.
-function getResourceArea(type) {
-  if (type.startsWith("Microsoft.Network")) return "Networking";
-
-  if (
-    type.startsWith("Microsoft.KeyVault") ||
-    type.startsWith("Microsoft.ManagedIdentity")
-  ) return "Security";
-
-  if (
-    type.startsWith("Microsoft.Insights") ||
-    type.startsWith("Microsoft.OperationalInsights")
-  ) return "Monitoring";
-
-  if (type.startsWith("Microsoft.Storage")) return "Storage";
-
-  return "Other";
-}
-
-// Display the virtual network and its subnet information.
+// Display networking counts without exposing network configuration.
 function updateNetworkingOverview(networking) {
   const container = document.getElementById("networkResources");
 
   if (!networking) {
-    container.innerHTML = "<p>No virtual network information available.</p>";
+    container.innerHTML =
+      "<p>No networking summary available.</p>";
     return;
   }
 
-  const subnets = networking.subnets || [];
-  const prefixes = networking.addressPrefixes || [];
-
   container.innerHTML = `
     <div class="network-summary">
-      <h3>${escapeHTML(networking.name || "Virtual network")}</h3>
-      <p>Location: ${escapeHTML(networking.location || "Unknown")}</p>
-      <p>Address space: ${escapeHTML(prefixes.join(", ") || "Not available")}</p>
-    </div>
-
-    <div class="table-container">
-      <table>
-        <thead>
-          <tr>
-            <th>SUBNET</th>
-            <th>ADDRESS PREFIX</th>
-            <th>NETWORK SECURITY GROUP</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${subnets.map((subnet) => `
-            <tr>
-              <td>${escapeHTML(subnet.name)}</td>
-              <td>${escapeHTML(subnet.addressPrefix || "Not available")}</td>
-              <td>${escapeHTML(subnet.networkSecurityGroup || "None")}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
+      <h3>Networking summary</h3>
+      <p>Virtual networks: ${escapeHTML(networking.virtualNetworkCount ?? 0)}</p>
+      <p>Subnets: ${escapeHTML(networking.subnetCount ?? 0)}</p>
+      <p>Network security groups: ${escapeHTML(networking.networkSecurityGroupCount ?? 0)}</p>
     </div>
   `;
 }
 
-// Display custom NSG rules returned by Azure.
-function renderNsgRules(networking) {
-  const nsgCount = document.getElementById("nsgCount");
-  const nsgRulesTable = document.getElementById("nsgRulesTable");
+// Display the number of NSGs without revealing their names or rules.
+function renderNsgSummary(networking) {
+  const count = networking?.networkSecurityGroupCount ?? 0;
 
-  const groups = networking?.networkSecurityGroups || [];
+  document.getElementById("nsgCount").textContent = count;
 
-  nsgCount.textContent = groups.length;
-
-  const rows = groups.flatMap((nsg) =>
-    (nsg.securityRules || []).map((rule) => `
-      <tr>
-        <td>${escapeHTML(nsg.name)}</td>
-        <td>${escapeHTML(rule.name)}</td>
-        <td>${escapeHTML(rule.priority ?? "—")}</td>
-        <td>${escapeHTML(rule.direction || "—")}</td>
-        <td>${escapeHTML(rule.access || "—")}</td>
-        <td>${escapeHTML(rule.protocol || "—")}</td>
-        <td>${escapeHTML(rule.source || "*")}</td>
-        <td>${escapeHTML(rule.destination || "*")}</td>
-        <td>${escapeHTML(rule.destinationPort || "*")}</td>
-      </tr>
-    `)
-  );
-
-  nsgRulesTable.innerHTML = rows.length
-    ? rows.join("")
-    : `<tr><td colspan="9">No custom NSG rules found.</td></tr>`;
+  document.getElementById("nsgRulesTable").innerHTML = `
+    <tr>
+      <td colspan="9">
+        ${escapeHTML(count)} network security groups detected.
+        Individual security rules are not exposed by the public endpoint.
+      </td>
+    </tr>
+  `;
 }
 
-// Display Azure monitoring configuration.
+// Display aggregate Azure monitoring information.
 function renderMonitoring(monitoring) {
   const status = document.getElementById("monitoringStatus");
 
@@ -186,92 +147,68 @@ function renderMonitoring(monitoring) {
     return;
   }
 
-  const workspaces = monitoring.workspaces || [];
-  const metricAlerts = monitoring.metricAlerts || [];
-  const activityAlerts = monitoring.activityLogAlerts || [];
-  const actionGroups = monitoring.actionGroups || [];
-
   // Update monitoring summary cards.
-  document.getElementById("workspaceCount").textContent = workspaces.length;
-  document.getElementById("metricAlertCount").textContent = metricAlerts.length;
-  document.getElementById("activityAlertCount").textContent = activityAlerts.length;
-  document.getElementById("actionGroupCount").textContent = actionGroups.length;
+  document.getElementById("workspaceCount").textContent =
+    monitoring.workspaceCount ?? 0;
+
+  document.getElementById("metricAlertCount").textContent =
+    monitoring.metricAlertCount ?? 0;
+
+  document.getElementById("activityAlertCount").textContent =
+    monitoring.activityLogAlertCount ?? 0;
+
+  document.getElementById("actionGroupCount").textContent =
+    monitoring.actionGroupCount ?? 0;
 
   status.textContent = "Available";
   status.className = "configured";
 
-  // Render Log Analytics workspaces.
-  document.getElementById("workspaceTable").innerHTML =
-    workspaces.length
-      ? workspaces.map((workspace) => `
-          <tr>
-            <td>${escapeHTML(workspace.name)}</td>
-            <td>${escapeHTML(workspace.resourceGroup || "Unknown")}</td>
-            <td>${escapeHTML(workspace.location || "Unknown")}</td>
-            <td>${escapeHTML(workspace.type || "Unknown")}</td>
-          </tr>
-        `).join("")
-      : `<tr><td colspan="4">No workspaces found.</td></tr>`;
+  // Show aggregate workspace information.
+  document.getElementById("workspaceTable").innerHTML = `
+    <tr>
+      <td colspan="4">
+        ${escapeHTML(monitoring.workspaceCount ?? 0)}
+        Log Analytics workspaces detected.
+        Individual workspace details are not publicly exposed.
+      </td>
+    </tr>
+  `;
 
-  // Render metric alerts.
-  document.getElementById("metricAlertsTable").innerHTML =
-    metricAlerts.length
-      ? metricAlerts.map((alert) => `
-          <tr>
-            <td>${escapeHTML(alert.name)}</td>
-            <td>${escapeHTML(alert.description || "No description")}</td>
-            <td>${escapeHTML(getSeverityLabel(alert.severity))}</td>
-            <td>${escapeHTML(alert.enabled ? "Enabled" : "Disabled")}</td>
-            <td>${escapeHTML(alert.actionGroupCount ?? 0)}</td>
-          </tr>
-        `).join("")
-      : `<tr><td colspan="5">No metric alerts found.</td></tr>`;
+  // Show aggregate metric alert information.
+  document.getElementById("metricAlertsTable").innerHTML = `
+    <tr>
+      <td colspan="5">
+        ${escapeHTML(monitoring.metricAlertCount ?? 0)}
+        metric alerts detected.
+        Individual alert configurations are not publicly exposed.
+      </td>
+    </tr>
+  `;
 
-  // Render Activity Log alerts.
-  document.getElementById("activityAlertsTable").innerHTML =
-    activityAlerts.length
-      ? activityAlerts.map((alert) => `
-          <tr>
-            <td>${escapeHTML(alert.name)}</td>
-            <td>${escapeHTML(alert.description || "No description")}</td>
-            <td>${escapeHTML(alert.enabled ? "Enabled" : "Disabled")}</td>
-            <td>${escapeHTML((alert.conditions || []).map((condition) =>
-              `${condition.field}: ${condition.equals || "Any value"}`
-            ).join("; ") || "No conditions")}</td>
-            <td>${escapeHTML(alert.actionGroupCount ?? 0)}</td>
-          </tr>
-        `).join("")
-      : `<tr><td colspan="5">No Activity Log alerts found.</td></tr>`;
+  // Show aggregate Activity Log alert information.
+  document.getElementById("activityAlertsTable").innerHTML = `
+    <tr>
+      <td colspan="5">
+        ${escapeHTML(monitoring.activityLogAlertCount ?? 0)}
+        Activity Log alerts detected.
+        Individual alert conditions are not publicly exposed.
+      </td>
+    </tr>
+  `;
 
-  // Render action groups without exposing receiver destinations.
-  document.getElementById("actionGroupsTable").innerHTML =
-    actionGroups.length
-      ? actionGroups.map((group) => `
-          <tr>
-            <td>${escapeHTML(group.name)}</td>
-            <td>${escapeHTML(group.resourceGroup || "Unknown")}</td>
-            <td>${escapeHTML(group.shortName || "—")}</td>
-            <td>${escapeHTML(group.enabled ? "Enabled" : "Disabled")}</td>
-            <td>${escapeHTML(group.receiverCount ?? 0)}</td>
-          </tr>
-        `).join("")
-      : `<tr><td colspan="5">No action groups found.</td></tr>`;
+  // Show aggregate action group information.
+  document.getElementById("actionGroupsTable").innerHTML = `
+    <tr>
+      <td colspan="5">
+        ${escapeHTML(monitoring.actionGroupCount ?? 0)}
+        action groups detected.
+        Individual notification configurations are not publicly exposed.
+      </td>
+    </tr>
+  `;
 }
 
-// Convert Azure alert severity numbers into readable labels.
-function getSeverityLabel(severity) {
-  const labels = {
-    0: "0 - Critical",
-    1: "1 - Error",
-    2: "2 - Warning",
-    3: "3 - Informational",
-    4: "4 - Verbose"
-  };
-
-  return labels[severity] || "Unknown";
-}
-
-// Display a monitoring error without hiding the rest of the dashboard.
+// Display monitoring errors without hiding the rest of the dashboard.
 function showMonitoringError() {
   document.getElementById("monitoringStatus").textContent = "Unavailable";
   document.getElementById("monitoringStatus").className = "review";
@@ -287,9 +224,14 @@ function showMonitoringError() {
     document.getElementById(id).innerHTML =
       `<tr><td colspan="${columns}">Monitoring data unavailable.</td></tr>`;
   });
+
+  document.getElementById("workspaceCount").textContent = "--";
+  document.getElementById("metricAlertCount").textContent = "--";
+  document.getElementById("activityAlertCount").textContent = "--";
+  document.getElementById("actionGroupCount").textContent = "--";
 }
 
-// Protect the dashboard when inserting text into HTML.
+// Escape text before inserting it into HTML.
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;",
@@ -303,5 +245,5 @@ function escapeHTML(value) {
 // Refresh the dashboard when the refresh button is clicked.
 refreshButton.addEventListener("click", loadInfrastructureData);
 
-// Retrieve live data when the dashboard opens.
+// Retrieve live Azure summary data when the dashboard opens.
 loadInfrastructureData();
