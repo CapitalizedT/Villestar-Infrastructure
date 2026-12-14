@@ -50,3 +50,16 @@ __queuestorage__
 __tablestorage__
 __azurite_db*__.json
 AzuriteConfig
+
+# Local Azure Functions settings
+local.settings.json
+
+# Python virtual environment
+.venv/
+
+# Azurite local storage and logs
+.azurite/
+
+# Python cache files
+__pycache__/
+*.pyc
