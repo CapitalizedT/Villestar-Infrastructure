@@ -1,7 +1,8 @@
-
 import json
 import logging
 import os
+import subprocess
+import base64
 
 import azure.functions as func
 from azure.identity import DefaultAzureCredential
@@ -11,17 +12,67 @@ from azure.mgmt.monitor import MonitorManagementClient
 
 
 # Initialize the Azure Functions application.
-# Functions require a key by default unless a route overrides it.
+# Protected routes require a Function key by default.
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 
+
+# Resource group containing the Villestar infrastructure.
 RESOURCE_GROUP_NAME = os.getenv(
     "AZURE_RESOURCE_GROUP",
     "rg-villestar-lab"
 )
 
 
+def get_subscription_id():
+    """
+    Retrieve the subscription ID from application settings.
+
+    Local development can fall back to the Azure CLI.
+    Production must use the configured application setting.
+    """
+
+    subscription_id = os.getenv("AZURE_SUBSCRIPTION_ID")
+
+    if subscription_id:
+        return subscription_id
+
+    # Azure Functions production environment.
+    is_azure_host = bool(
+        os.getenv("WEBSITE_INSTANCE_ID")
+        or os.getenv("WEBSITE_SITE_NAME")
+    )
+
+    if is_azure_host:
+        raise RuntimeError(
+            "AZURE_SUBSCRIPTION_ID application setting is missing."
+        )
+
+    # Local development fallback using the Azure CLI.
+    try:
+        account = subprocess.run(
+            ["az", "account", "show", "--query", "id", "-o", "tsv"],
+            capture_output=True,
+            text=True,
+            check=True
+        )
+
+        subscription_id = account.stdout.strip()
+
+        if not subscription_id:
+            raise RuntimeError("Azure CLI returned an empty subscription ID.")
+
+        return subscription_id
+
+    except (subprocess.CalledProcessError, FileNotFoundError) as error:
+        raise RuntimeError(
+            "Unable to determine the Azure subscription. "
+            "Sign in with Azure CLI or configure AZURE_SUBSCRIPTION_ID."
+        ) from error
+
+
 def get_resource_group(resource_id):
     """Extract the resource group from an Azure resource ID."""
+
     parts = resource_id.split("/")
 
     try:
@@ -32,19 +83,77 @@ def get_resource_group(resource_id):
 
 def get_value(obj, attribute, default=None):
     """Safely retrieve an attribute from an Azure SDK object."""
+
     return getattr(obj, attribute, default)
 
+def authorize_tenant(req):
+    """
+    Authorize detailed API access using the identity
+    authenticated by Azure App Service Authentication.
+    """
+
+    # Local development does not have Easy Auth headers.
+    is_azure_host = bool(
+        os.getenv("WEBSITE_INSTANCE_ID")
+        or os.getenv("WEBSITE_SITE_NAME")
+    )
+
+    if not is_azure_host:
+        return True, None
+
+    expected_tenant = os.getenv("AZURE_TENANT_ID")
+
+    if not expected_tenant:
+        logging.error("AZURE_TENANT_ID is not configured.")
+        return False, 503
+
+    principal_header = req.headers.get("X-MS-CLIENT-PRINCIPAL")
+
+    if not principal_header:
+        return False, 401
+
+    try:
+        decoded = base64.b64decode(principal_header)
+        principal = json.loads(decoded)
+
+        if principal.get("auth_typ", "").lower() != "aad":
+            return False, 401
+
+        claims = principal.get("claims", [])
+
+        tenant_claim_names = {
+            "tid",
+            "http://schemas.microsoft.com/identity/claims/tenantid"
+        }
+
+        tenant_id = next(
+            (
+                claim.get("val")
+                for claim in claims
+                if claim.get("typ") in tenant_claim_names
+            ),
+            None
+        )
+
+        if not tenant_id:
+            return False, 403
+
+        if tenant_id.lower() != expected_tenant.lower():
+            return False, 403
+
+        return True, None
+
+    except (ValueError, TypeError, KeyError):
+        logging.warning("Unable to parse authenticated user identity.")
+        return False, 401
 
 def get_azure_data():
     """Retrieve Azure inventory scoped to the configured resource group."""
 
-    subscription_id = os.getenv("AZURE_SUBSCRIPTION_ID")
+    subscription_id = get_subscription_id()
 
-    if not subscription_id:
-        raise RuntimeError(
-            "AZURE_SUBSCRIPTION_ID application setting is missing."
-        )
-
+    # DefaultAzureCredential supports Azure CLI locally
+    # and Managed Identity when deployed to Azure.
     credential = DefaultAzureCredential()
 
     resource_client = ResourceManagementClient(
@@ -312,6 +421,7 @@ def get_azure_data():
             "Check resource-group permissions and monitoring API access."
         )
 
+    # Return the complete infrastructure response.
     return {
         "subscription": subscription_id,
         "dataType": "live-azure",
@@ -327,16 +437,28 @@ def get_azure_data():
 
 def json_response(data, status_code=200):
     """Return a consistent JSON HTTP response."""
+
     return func.HttpResponse(
         body=json.dumps(data, indent=2),
         status_code=status_code,
         mimetype="application/json"
     )
 
-
 @app.route(route="resources", methods=["GET"])
 def get_resources(req: func.HttpRequest) -> func.HttpResponse:
-    """Protected endpoint containing detailed infrastructure data."""
+    """Return detailed infrastructure data to authorized users."""
+
+    authorized, status_code = authorize_tenant(req)
+
+    if not authorized:
+        if status_code == 503:
+            return json_response({
+                "error": "API authorization is not configured."
+            }, 503)
+
+        return json_response({
+            "error": "Authentication or authorization required."
+        }, status_code)
 
     try:
         return json_response(get_azure_data())
@@ -347,7 +469,6 @@ def get_resources(req: func.HttpRequest) -> func.HttpResponse:
         return json_response({
             "error": "Unable to retrieve Azure resources."
         }, 500)
-
 
 @app.route(
     route="public-summary",
