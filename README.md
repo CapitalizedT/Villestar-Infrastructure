@@ -273,8 +273,6 @@ Villestar-Infrastructure/
 │   └── azure-architecture.md
 ├── dashboard
 │   ├── api
-│   │   ├── .azurite
-│   │   │   └── debug.log
 │   │   ├── .funcignore
 │   │   ├── .gitignore
 │   │   ├── function_app.py
